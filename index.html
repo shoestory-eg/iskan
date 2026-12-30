@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b5d52">
+<title>طلبات الإسكان — مراجعة، تجهيز، ومتابعة</title>
+<meta name="description" content="خدمة مستقلة لمراجعة ملف الإسكان الاجتماعي وتجهيزه وإدخاله ومتابعته. اطلب من الاستمارة وممدوح هيكلمك على واتساب.">
+<style>
+:root{
+  --ink:#18272b; --ink2:#3d5257; --muted:#6b7f84; --line:#e3e7e2;
+  --bg:#faf7f1; --card:#ffffff; --brand:#0b5d52; --brand-d:#08463d;
+  --gold:#b3872f; --soft:#eef3ef; --danger:#a92a20;
+  --r:16px; --maxw:720px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"SF Arabic","Geeza Pro","Segoe UI","Noto Sans Arabic","Tahoma",sans-serif;
+  font-size:16px; line-height:1.7; -webkit-text-size-adjust:100%;
+}
+a{color:var(--brand)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 18px}
+/* header */
+.top{
+  position:sticky;top:0;z-index:20;background:rgba(250,247,241,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.top .in{max-width:var(--maxw);margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.mark{width:32px;height:32px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:16px;font-weight:700}
+.nav{display:flex;gap:14px;margin-inline-start:auto;font-size:13.5px}
+.nav a{color:var(--ink2);text-decoration:none;padding:4px 0}
+.nav a:hover{color:var(--brand)}
+.wa-top{
+  background:var(--brand);color:#fff;text-decoration:none;border-radius:10px;
+  padding:8px 13px;font-size:13.5px;font-weight:600;white-space:nowrap;
+}
+@media (max-width:560px){ .nav{display:none} }
+/* hero */
+.hero{padding:34px 0 8px}
+.eyebrow{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--brand);
+  border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:600;margin-bottom:14px}
+.hero h1{font-size:30px;line-height:1.35;margin:0 0 10px;letter-spacing:-.2px}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero p{margin:0 0 18px;color:var(--ink2);font-size:16.5px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;border:none;
+  border-radius:12px;padding:14px 22px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--brand);border:1.5px solid #cfe0da}
+.strip{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+.pill{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-size:13px;color:var(--ink2)}
+.pill b{color:var(--ink)}
+/* sections */
+section{padding:30px 0 6px}
+h2{font-size:22px;margin:0 0 6px;letter-spacing:-.2px}
+.lead{color:var(--muted);font-size:14.5px;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+/* services */
+.svc{display:grid;gap:12px}
+.svc .item{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 14px}
+.svc h3{margin:0 0 6px;font-size:16.5px}
+.svc p{margin:0;color:var(--ink2);font-size:14.5px}
+.svc .docsline{margin-top:10px;font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.svc .docsline b{color:var(--ink2);font-weight:600}
+.price{display:inline-block;margin-top:10px;background:#fdf6e6;border:1px solid #f0e0b8;color:#7a5a12;
+  border-radius:8px;padding:5px 11px;font-size:13px;font-weight:600}
+/* documents */
+.docs{display:grid;gap:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.docs div{display:flex;gap:11px;align-items:flex-start;padding:13px 16px;border-top:1px solid #f1f4f0;font-size:14.5px}
+.docs div:first-child{border-top:none}
+.docs i{color:var(--brand);font-style:normal;font-weight:700;flex:0 0 auto}
+/* faq */
+.rule{background:#fff8e8;border:1px solid #f0e2bd;border-radius:12px;padding:13px 15px;
+  font-size:13.5px;color:#6d5418;margin-bottom:16px;line-height:1.65}
+.search{position:relative;margin-bottom:12px}
+.search input{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;
+  font-size:16px;font-family:inherit;background:#fff}
+.search input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,93,82,.1)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;
+  color:var(--ink2);white-space:nowrap;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.faq{display:grid;gap:9px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.faq summary{padding:14px 16px;cursor:pointer;font-weight:600;font-size:15px;list-style:none;display:flex;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-inline-start:auto;color:var(--muted);font-weight:400;font-size:19px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq .body{padding:0 16px 15px;font-size:14.5px;color:var(--ink2);line-height:1.75}
+.faq .note{margin-top:10px;background:#f4f7f5;border-radius:10px;padding:10px 12px;font-size:13px;color:#42585c}
+.faq .src{margin-top:10px;font-size:12px;color:var(--muted);border-top:1px dashed var(--line);padding-top:9px}
+.faq .src a{color:var(--muted);text-decoration:underline}
+.empty{color:var(--muted);font-size:14px;padding:18px 0;text-align:center}
+/* form */
+form .field{margin-bottom:16px}
+form .field:last-child{margin-bottom:0}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.req{color:var(--danger);margin-inline-start:3px}
+.hint{display:block;color:var(--muted);font-size:12.5px;font-weight:400;margin-top:5px;line-height:1.55}
+input[type=text],input[type=tel],select,textarea{
+  width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:11px;
+  font-size:16px;font-family:inherit;background:#fff;color:var(--ink);
+}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#6b7f84 50%),linear-gradient(135deg,#6b7f84 50%,transparent 50%);
+  background-position:calc(0% + 18px) 22px,calc(0% + 13px) 22px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-left:38px}
+textarea{min-height:96px;resize:vertical;line-height:1.6}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,93,82,.11)}
+.err{border-color:var(--danger)!important;box-shadow:0 0 0 3px rgba(169,42,32,.1)!important}
+.msg{display:none;color:var(--danger);font-size:13px;margin-top:6px}
+.msg.show{display:block}
+details.docbox{border:1px solid var(--line);border-radius:12px;background:#fff}
+details.docbox summary{padding:14px 16px;cursor:pointer;font-weight:600;font-size:15px;list-style:none}
+details.docbox summary::-webkit-details-marker{display:none}
+details.docbox summary::after{content:"▾";float:left;color:var(--muted)}
+.doclist{padding:0 16px 14px}
+.chk{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-top:1px solid #f1f4f0;font-size:14.5px}
+.chk:first-child{border-top:none}
+.chk input{margin:3px 0 0;width:20px;height:20px;flex:0 0 20px;accent-color:var(--brand)}
+.consent{display:flex;gap:12px;align-items:flex-start}
+.consent input{margin:3px 0 0;width:22px;height:22px;flex:0 0 22px;accent-color:var(--brand)}
+.consent span{font-size:14px}
+.privacy{background:var(--soft);border:1px solid #dbe6df;border-radius:13px;padding:15px 17px;font-size:13px;color:#2f4549}
+.privacy h3{margin:0 0 8px;font-size:14px;color:var(--brand-d)}
+.privacy ul{margin:0;padding-inline-start:17px}
+.privacy li{margin-bottom:6px}
+.go{width:100%;padding:16px;border:none;border-radius:12px;background:var(--brand);color:#fff;
+  font-size:17px;font-weight:700;font-family:inherit;cursor:pointer}
+.go:disabled{opacity:.6}
+.spin{display:none;text-align:center;color:var(--muted);font-size:14px;padding:12px}
+.spin.on{display:block}
+.fatal{display:none;margin-top:12px;background:#fdecea;border:1px solid #f5c6c0;color:#7f1d17;
+  border-radius:12px;padding:14px;font-size:14px}
+.fatal a{color:#7f1d17;font-weight:700}
+.done{display:none}
+.done .box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 20px;text-align:center}
+.tick{width:58px;height:58px;border-radius:50%;background:#e6f4ef;color:var(--brand);
+  display:grid;place-items:center;margin:0 auto 14px;font-size:29px}
+.done h3{margin:0 0 6px;font-size:20px}
+.done p{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+.ref{display:inline-block;background:var(--bg);border:1px dashed #c3d4cc;border-radius:10px;
+  padding:10px 18px;font-size:17px;font-weight:700;letter-spacing:.5px;direction:ltr}
+.done .wa{display:inline-block;margin-top:15px;color:var(--brand);font-weight:600;text-decoration:none;
+  border-bottom:1px solid #c3d4cc;font-size:14.5px}
+/* footer */
+footer{margin-top:34px;border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:13px;line-height:1.8}
+footer .big{color:var(--ink);font-weight:700;font-size:15px;margin-bottom:6px}
+footer a{color:var(--brand)}
+.disc{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="in">
+    <a class="brand" href="#top"><span class="mark">إ</span> طلبات الإسكان</a>
+    <nav class="nav">
+      <a href="#services">الخدمات</a>
+      <a href="#docs">المستندات</a>
+      <a href="#faq">أسئلة شائعة</a>
+      <a href="#request">اطلب</a>
+    </nav>
+    <a class="wa-top" id="waTop" href="#">واتساب</a>
+  </div>
+</div>
+
+<div class="wrap" id="top">
+
+  <div class="hero">
+    <span class="eyebrow">خدمة مستقلة — مش تابعة لصندوق الإسكان الاجتماعي</span>
+    <h1>ملف الإسكان <em>مش محتاج تلف بيه لوحدك</em></h1>
+    <p id="heroSub">مراجعة الملف قبل التقديم، تجهيز المستندات، الإدخال على البوابة، ومتابعة الطلب لحد ما تعرف النتيجة — بخطوات واضحة ومفيش مفاجآت.</p>
+    <div class="cta">
+      <a class="btn" href="#request">اطلب خدمتك</a>
+      <a class="btn ghost" id="waHero" href="#">اتكلم على واتساب</a>
+    </div>
+    <div class="strip">
+      <span class="pill"><b>مفيش دفع أونلاين</b> — السعر بيتفق عليه قبل الشغل</span>
+      <span class="pill"><b>بياناتك</b> عند ممدوح بس</span>
+      <span class="pill"><b>الرد</b> على واتساب</span>
+    </div>
+  </div>
+
+  <section id="services">
+    <h2>إيه اللي بقدمه</h2>
+    <p class="lead">اختار الخدمة اللي تناسب حالتك، وكل واحدة مكتوب جنبها المستندات اللي بتجهزها.</p>
+    <div class="svc" id="svcList"></div>
+  </section>
+
+  <section id="docs">
+    <h2>المستندات الأساسية</h2>
+    <p class="lead">دي المستندات اللي بتتكرر في كل إعلانات الصندوق. مش لازم كلها تكون معاك دلوقتي — اللي ناقص بنقوله لك تجيبه إزاي.</p>
+    <div class="docs" id="docsList"></div>
+  </section>
+
+  <section id="faq">
+    <h2>أسئلة بتتكرر في الجروب</h2>
+    <p class="lead">الإجابات من كراسات الصندوق الرسمية والقانون، ومكتوب تحت كل إجابة مصدرها.</p>
+    <div class="rule">
+      الإجابات هنا عامة ومصدرها الكراسات الرسمية. أي حاجة خاصة بحالتك — تنازل، دخل مختلط، عنوان، حالة اجتماعية، أو موقف طلب اتقدم — قرارها للصندوق أو الفرع مش للجروب، وساعات بنحتاج نتأكد منها معاهم قبل ما نتحرك.
+    </div>
+    <div class="search"><input type="search" id="q" placeholder="ابحث: مقدم، دخل، تظلم، مستندات…" autocomplete="off"></div>
+    <div class="chips" id="chips"></div>
+    <div class="faq" id="faqList"></div>
+  </section>
+
+  <section id="request">
+    <h2>اطلب خدمتك</h2>
+    <p class="lead">املا الاستمارة في دقيقة، وممدوح هيكلمك على واتساب على الرقم اللي هتكتبه.</p>
+
+    <form id="f" novalidate>
+      <div class="card" style="margin-bottom:12px">
+        <div class="field">
+          <label for="name">الاسم بالكامل <span class="req">*</span></label>
+          <input type="text" id="name" maxlength="80" placeholder="زي ما هو في البطاقة" autocomplete="name">
+          <div class="msg" id="e_name">اكتب اسمك بالكامل.</div>
+        </div>
+        <div class="field">
+          <label for="phone">رقم الموبايل <span class="req">*</span></label>
+          <input type="tel" id="phone" maxlength="11" inputmode="numeric" placeholder="01xxxxxxxxx" autocomplete="tel">
+          <span class="hint">11 رقم بالأرقام الإنجليزية، وهنكلمك عليه على واتساب.</span>
+          <div class="msg" id="e_phone">الرقم لازم 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015.</div>
+        </div>
+        <div class="field">
+          <label for="gov">المحافظة <span class="req">*</span></label>
+          <select id="gov"><option value="">اختر المحافظة</option></select>
+          <div class="msg" id="e_gov">اختر المحافظة.</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:12px">
+        <div class="field">
+          <label for="service">الخدمة اللي محتاجها <span class="req">*</span></label>
+          <select id="service"><option value="">اختر الخدمة</option></select>
+          <div class="msg" id="e_service">اختر الخدمة المطلوبة.</div>
+        </div>
+        <div class="field">
+          <label for="ad">الإعلان أو الطرح <span class="req">*</span></label>
+          <select id="ad">
+            <option value="">اختر</option>
+            <option>الطرح التالت (بورسعيد)</option>
+            <option>إعلان ٩ إيجار مدعوم</option>
+            <option>إعلان تاني</option>
+            <option>مش متأكد</option>
+          </select>
+          <div class="msg" id="e_ad">اختر الإعلان، ولو مش متأكد اختار "مش متأكد".</div>
+        </div>
+        <div class="field">
+          <label for="nid">الرقم القومي أو رقم الطلب <span class="hint" style="display:inline;font-weight:400">(اختياري)</span></label>
+          <input type="text" id="nid" maxlength="20" inputmode="numeric" placeholder="14 رقم">
+          <span class="hint">لو مش حابب تكتبه هنا، سيبه فاضي وهنطلبه منك على واتساب لما نتكلم.</span>
+        </div>
+        <div class="field">
+          <label for="details">إيه اللي محتاجه بالظبط؟ <span class="req">*</span></label>
+          <textarea id="details" maxlength="1200" placeholder="مثال: عايز أراجع ملفي قبل ما أقدم على الطرح التالت، ومعايا كل المستندات ما عدا شهادة الدخل."></textarea>
+          <div class="msg" id="e_details">اكتب سطرين توضح طلبك (10 حروف على الأقل).</div>
+        </div>
+      </div>
+
+      <details class="docbox" style="margin-bottom:12px">
+        <summary>المستندات اللي معاك دلوقتي (اختياري)</summary>
+        <div class="doclist" id="docChecks"></div>
+      </details>
+
+      <div class="card" style="margin-bottom:12px">
+        <div class="field">
+          <label for="notes">ملاحظات إضافية <span class="hint" style="display:inline;font-weight:400">(اختياري)</span></label>
+          <textarea id="notes" maxlength="500" placeholder="أي حاجة تحب ممدوح يعرفها قبل ما يكلمك."></textarea>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:12px">
+        <div class="consent">
+          <input type="checkbox" id="agree">
+          <span>أوافق إن بياناتي تستخدم لمراجعة طلبي والتواصل معايا بخصوصه بس، وأنا عارف إن الخدمة مستقلة ومش ضمان للقبول أو التخصيص.</span>
+        </div>
+        <div class="msg" id="e_agree">لازم توافق على السطر ده قبل ما تبعت.</div>
+      </div>
+
+      <div class="privacy" style="margin-bottom:14px">
+        <h3>بياناتك رايحة فين؟</h3>
+        <ul>
+          <li>اللي بتكتبه هنا بيوصل لممدوح بس، في ملف خاص مش منشور ومش متشارك مع أي حد.</li>
+          <li>بتستخدم لمراجعة طلبك والتواصل معاك بخصوصه، ومش بتتبعت لأي جهة ولا بتستخدم في غرض تاني.</li>
+          <li>مش مطلوب منك صور مستندات هنا. لو احتجناها هنطلبها منك على واتساب وقت المتابعة.</li>
+          <li>لو حبيت نمسح بياناتك، قول لممدوح وهنمسحها.</li>
+        </ul>
+      </div>
+
+      <button class="go" id="go" type="submit">ابعت الطلب</button>
+      <div class="spin" id="spin">بنسجل طلبك…</div>
+      <div class="fatal" id="fatal">
+        مش عارفين نسجل طلبك دلوقتي — يمكن النت قطع. جرّب تاني، أو ابعتلنا على <a id="wa2" href="#">واتساب</a> وهنعمله بإيدينا.
+      </div>
+
+      <div class="done" id="done">
+        <div class="box">
+          <div class="tick">✓</div>
+          <h3>وصلنا طلبك</h3>
+          <p>هنكلمك على واتساب على الرقم اللي كتبته في أقرب وقت.</p>
+          <div class="ref" id="ref">—</div>
+          <div style="margin-top:9px;color:#6b7f84;font-size:13px">احتفظ بالرقم ده لو حبيت تتابع.</div>
+          <a class="wa" id="wa3" href="#" target="_blank" rel="noopener">ابعت نسخة على واتساب</a>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <footer>
+    <div class="big">طلبات الإسكان</div>
+    <div>واتساب: <a id="waFoot" href="#">0111 352 2931</a> — بورسعيد ومحافظات تانية</div>
+    <div class="disc">
+      الخدمة دي مستقلة، ومش تابعة لصندوق الإسكان الاجتماعي ولا لأي جهة حكومية، ومش ضامنة القبول ولا التخصيص ولا مواعيد الفرز.
+      التقديم الرسمي بيتم على بوابة الصندوق، والقرار النهائي في أي حالة شخصية للصندوق.
+      <span id="upd"></span>
+    </div>
+  </footer>
+</div>
+
+<script>
+/* ============================================================================
+   ✏️  عدّل من هنا
+   كل حاجة في الصفحة (الخدمات، الأسعار، المستندات، الأسئلة) بتتعدل من الجزء ده
+   تحت. متلمسش الكود اللي بعد كده إلا لو انت عارف بتعمل إيه.
+
+   - عايز تحط سعر لخدمة؟ اكتبه في price زي ده:  price: '500 جنيه'
+     لو سيبتها فاضية '' مفيش سعر هيظهر على الصفحة.
+   - عايز تضيف سؤال؟ زوّد عنصر جديد في faq بنفس الشكل.
+   ============================================================================ */
+var CONTENT = {
+  whatsapp: '201113522931',
+  updated: 'ديسمبر 2026',
+
+  services: [
+    {
+      title: 'مراجعة الملف قبل التقديم',
+      desc: 'بنقرا المستندات اللي معاك قبل ما تقدم، ونقولك الناقص والغلط قبل ما تدفع مصاريف أو تضيع دور.',
+      docs: ['صورة الرقم القومي', 'استمارة الحجز', 'الإقرار', 'مستندات الدخل'],
+      price: ''
+    },
+    {
+      title: 'تجهيز الملف والإدخال والمتابعة',
+      desc: 'من أول تجهيز المستندات، للتسجيل على البوابة ورفع الأوراق، لحد متابعة الطلب والفرز والرد عليك في كل مرحلة.',
+      docs: ['كل المستندات الأساسية السبعة'],
+      price: ''
+    },
+    {
+      title: 'متابعة تظلم أو استعلام عن حالة',
+      desc: 'لو طلبك اتوقف أو اترفض أو محتاج تعرف وصل لفين، بنشوف الحالة وبنقولك خطوتك الجاية والمواعيد.',
+      docs: ['صورة الرقم القومي', 'رقم الطلب أو إيصال التسجيل'],
+      price: ''
+    },
+    {
+      title: 'استشارة سريعة',
+      desc: 'سؤال محدد قبل ما تقدم: إعلان إيه اللي يناسبك، مستند إيه اللي محتاجه، وإيه الخطوات بالترتيب.',
+      docs: ['مفيش مستندات — محتاج بس تفاصيل حالتك'],
+      price: ''
+    }
+  ],
+
+  documents: [
+    'استمارة الحجز موقعة بخط اليد',
+    'الإقرار موقع بخط اليد',
+    'صورة بطاقة الرقم القومي (سارية)',
+    'مستندات الدخل (شهادة دخل أو قسيمة راتب مختومة)',
+    'إيصال جدية الحجز',
+    'إيصال المصاريف الإدارية والتسجيل',
+    'مستند إضافي خاص بالحالة (سجل تجاري، بطاقة ضريبية، مستند مهنة حرة…)'
+  ],
+
+  faq: [
+ {
+  "q": "الطرح التالت فتح امتى؟ والتقديم لحد امتى؟",
+  "a": "التقديم في الطرح التالت (سكن لكل المصريين 8) من يوم الاثنين 18 يناير 2027 لحد يوم الخميس 18 فبراير 2027. الكراسة نفسها متاحة على بوابة الصندوق من 5 ديسمبر 2026، والموقع حي الجنوب — الرسوة منطقة محمد مهران في بورسعيد. التسليم خلال 36 شهر من التعاقد.",
+  "cat": "المواعيد والتقديم",
+  "doc": "كراسة الطرح الثالث",
+  "page": "ص3، ص4، ص6",
+  "url": "https://cservices.shmff.gov.eg/shmff-api/uploads/brochures/65882400114c4cfea15bb8a3c1b478e5.pdf"
+ },
+ {
+  "q": "إعلان 9 لسه شغال ولا قفل؟",
+  "a": "قفل. إعلان 9 (الإيجار المدعوم) كان تقديمه من 20 سبتمبر لحد 28 أكتوبر 2026، وأول أسبوع منه كان لذوي الهمم بس. بوابة الصندوق دلوقتي بتقول التقديم والحجز مغلقين. اللي فاتح دلوقتي هو الطرح التالت، والطرح التاني لمتوسطي الدخل للمدرجين في قائمته بس.",
+  "cat": "المواعيد والتقديم",
+  "doc": "كراسة إعلان 9 + بوابة الصندوق",
+  "page": "ص8",
+  "url": "https://cservices.shmff.gov.eg/shmff-reg",
+  "note": "صحف قالت إن المهلة ات مدت لحد 8 نوفمبر 2026. الكراسة نفسها بتقول 28 أكتوبر، والبوابة بتقول التقديم مغلق خلاص، فالمهم عمليًا إن الإعلان اتقفل."
+ },
+ {
+  "q": "أقدم إزاي بالظبط؟ خطوة خطوة",
+  "a": "1) تدخل منصة مصر الرقمية أو بوابة الصندوق وتعمل حساب بالرقم القومي وتأكد الموبايل بكود. 2) تشتري الكراسة وتقراها وتطبع استمارة الحجز والإقرار وتوقعهم بخط إيدك. 3) ترفع كل المستندات في ملف PDF واحد أقصى حاجة 2 ميجا. 4) تسدد مصاريف التسجيل أونلاين، وجدية الحجز أو التأمين من مكتب بريد مميكن على نفس الرقم القومي. 5) تستنى رسالة SMS بالفرز، وبعدها الاستعلام الميداني، وبعدها التعاقد.",
+  "cat": "المواعيد والتقديم",
+  "doc": "كراسة إعلان 9",
+  "page": "ص10، ص11، ص16",
+  "url": "https://drive.google.com/file/d/1S6OUUtG46ZKxxTMy0xqYLlQjk_ccXJ6U/view"
+ },
+ {
+  "q": "الطرح التالت ده لكل الناس؟ أنا مش من قوائم 2013",
+  "a": "لأ، الطرح التالت مش مفتوح للكل. هو مخصص لباقي مستحقي مشروعات الإسكان الاجتماعي اللي اطرحت في المحافظة سنة 2013، ولمتقدمي الإسكان التعاوني، وللي صدرت لصالحهم أحكام قضائية بأحقية الحصول على وحدة من المحافظة. لو انت مش من الفئات دي، الطلب بيترفض في الفرز.",
+  "cat": "المواعيد والتقديم",
+  "doc": "كراسة الطرح الثالث",
+  "page": "ص3، ص5",
+  "url": "https://cservices.shmff.gov.eg/shmff-api/uploads/brochures/65882400114c4cfea15bb8a3c1b478e5.pdf"
+ },
+ {
+  "q": "إيه الفرق بين الإيجار المدعوم والإيجار التمليكي؟",
+  "a": "الإيجار المدعوم (إعلان 9): الوحدة مش ملكك، بتدفع 25% من صافي دخلك الشهري إيجار والباقي بيدفعه الصندوق دعم لحد 100 ألف جنيه على مدة الإيجار، والعقد 3 سنين بيتجدد، وممكن تحوّل لتمليك بعد كده. التمويل العقاري (الطرح التالت): بتشتري الوحدة من الأول بنظام قرض، مقدم 25% على الأقل وفايدة 8% في السنة ومدة تصل لـ20 سنة، والوحدة بتبقى باسمك بعد السداد.",
+  "cat": "الفرق بين الأنظمة",
+  "doc": "كراسة إعلان 9 + كراسة الطرح الثالث",
+  "page": "إعلان 9 ص5–7 وص16؛ الطرح الثالث ص5–6 وص11–13",
+  "url": "https://cservices.shmff.gov.eg/shmff-api/uploads/brochures/65882400114c4cfea15bb8a3c1b478e5.pdf"
+ },
+ {
+  "q": "الإيجار بيتحول تمليك إزاي؟ وبعد قد إيه؟",
+  "a": "في إعلان 9: تقدر تبدي رغبتك في تملك الوحدة بعد سنة على الأقل من التعاقد، وقبل نهاية المدة الإيجارية التانية بـ3 شهور كحد أقصى، وإلا يسقط حقك. السعر بيكون نفس أسعار الوحدات الشاغرة لمنخفضي الدخل + 5% في السنة، والدعم النقدي اللي أخدته بيتخصم من اللي عليك، وكمان بتتحمل تكلفة تركيب عدادات المرافق.",
+  "cat": "الفرق بين الأنظمة",
+  "doc": "كراسة إعلان 9",
+  "page": "ص7، ص16",
+  "url": "https://drive.google.com/file/d/1S6OUUtG46ZKxxTMy0xqYLlQjk_ccXJ6U/view"
+ },
+ {
+  "q": "ممكن أشتري الشقة كاش؟",
+  "a": "لأ. الكراسة بتمنع على صاحب الطلب شراء الوحدات نقدًا وبتلزمه بالتعاقد والسداد بنظام التمويل العقاري لمدة تصل لـ20 سنة حسب الموافقة الائتمانية.",
+  "cat": "الفرق بين الأنظمة",
+  "doc": "كراسة الطرح الثالث",
+  "page": "ص5",
+  "url": "https://cservices.shmff.gov.eg/shmff-api/uploads/brochures/65882400114c4cfea15bb8a3c1b478e5.pdf"
+ },
+ {
+  "q": "حدود الدخل كام؟",
+  "a": "إعلان 9: أقل دخل شهري 5,000 جنيه لو بتقدم على وحدة في المحافظات، و8,000 جنيه لو في المدن الجديدة، وأقصى دخل شهري للأسرة 16,000 جنيه. الطرح التالت: أقصى دخل للفرد 15,000 شهريًا (180,000 في السنة)، وللأسرة 19,000 شهريًا (228,000 في السنة)، وأقل دخل شهري للتعامل بالتمويل 7,000 جنيه.",
+  "cat": "الشروط",
+  "doc": "كراسة إعلان 9 (جدول صافي الدخل ص8) + كراسة الطرح الثالث ص5",
+  "page": "إعلان 9 ص8؛ الطرح الثالث ص5",
+  "url": "https://cservices.shmff.gov.eg/shmff-api/uploads/brochures/65882400114c4cfea15bb8a3c1b478e5.pdf",
+  "note": "الدخل المحسوب هو صافي الدخل من كل المصادر (شامل المكافآت والبدلات والحوافز والمعاش والأعمال الإضافية والإيجارات)، ومش إجمالي الراتب."
+ },
+ {
+  "q": "السن لازم يبقى كام؟",
+  "a": "إعلان 9: من 21 لحد 35 سنة في تاريخ نهاية الإعلان، وما ينفعش تقل عن 21. اللي اتقدم قبل كده بطلب وحدة بديلة من منصة مصر الرقمية بموجب القانون 164 لسنة 2025 مستثنى من حد السن. الطرح التالت: من 21 لحد 50 سنة في تاريخ نهاية الإعلان.",
+  "cat": "الشروط",
+  "doc": "كراسة إعلان 9 ص8 + كراسة الطرح الثالث ص5",
+  "page": "إعلان 9 ص8؛ الطرح الثالث ص5",
+  "url": "https://drive.google.com/file/d/1S6OUUtG46ZKxxTMy0xqYLlQjk_ccXJ6U/view"
+ },
+ {
+  "q": "الأسرة بتتحسب إزاي؟ أنا متزوج والمرات مش بتشتغل",
+  "a": "الأسرة في الكراسة هي: المتزوج ويعول أو لا يعول، الأرمل أو الأرملة ويعول، المطلق أو المطلقة ويعول. يعني الزوجة بتحسب حتى لو مش بتشتغل، ولو بتشتغل دخلها بيتحسب معاك في الحد الأقصى للدخل. الأولاد القصر بيدخلوا في الأسرة وفي حظر الاستفادة بأكثر من وحدة.",
+  "cat": "الشروط",
+  "doc": "كراسة إعلان 9",
+  "page": "ص8",
+  "url": "https://drive.google.com/file/d/1S6OUUtG46ZKxxTMy0xqYLlQjk_ccXJ6U/view"
+ },
+ {
+  "q": "أنا أخدت شقة قبل كده أو عندي شقة باسمي، ينفع أقدم؟",
+  "a": "لأ. القانون بيمنع الاستفادة بأكثر من وحدة من وحدات برنامج الإسكان الاجتماعي، والحظر شامل الشخص وأسرته (الزوجة والأولاد القصر). والكراسة بتمنع الاستفادة لو انت أو أسرتك مالكين وحدة سكنية أو سبق استفادتم من أي دعم سكني حكومي، سواء تمويل عقاري أو تمليك أو إيجار أو قطعة أرض أو قرض تعاوني.",
+  "cat": "الشروط",
+  "doc": "قانون 93 لسنة 2018 مادة 3 + كراسة إعلان 9 ص5",
+  "page": "قانون م3؛ كراسة إعلان 9 ص5",
+  "url": "https://alhasswalawfirm.com/law-library/law-93-2018",
+  "note": "الصندوق بيتحقق من ده من قواعد البيانات الحكومية (عدادات المرافق باسمهم، منظومة الضرائب العقارية، الرقم التأميني). لو ظهر شاهد ملكية بيتوقف التعامل ويبقى فيه حق تظلم."
+ },
+ {
+  "q": "الأولوية لمين؟ وهل التخصيص بالقرعة؟",
+  "a": "التخصيص بالقرعة الإلكترونية العشوائية بعد الفرز والاستعلام الميداني، والأولوية بتتحسب بترتيب: الأقل دخلًا، بعدين الحالة الاجتماعية (متزوج ويعول ثم أرمل أو مطلق يعول ثم متزوج لا يعول، ولو اتساووا الأقدم زواجًا)، بعدين السن الأكبر. و5% من الوحدات لذوي الهمم، وأولوية أولى لعملاء الإيجار القديم المخاطبين بالقانون 164 لسنة 2025.",
+  "cat": "الشروط",
+  "doc": "كراسة إعلان 9",
+  "page": "ص19، ص20",
+  "url": "https://drive.google.com/file/d/1S6OUUtG46ZKxxTMy0xqYLlQjk_ccXJ6U/view"
+ },
+ {
+  "q": "الأوراق المطلوبة إيه؟",
+  "a": "1) صورة بطاقة الرقم القومي سارية للمتقدم وللزوج أو الزوجة. 2) شهادة دخل مختومة وموقعة ومؤرخة من جهة العمل بتاريخ الإعلان، ومكتوب فيها صافي الدخل. 3) أي مستندات دخل إضافي (عمل إضافي، معاش، عقارات، سندات، حسابات توفير). 4) إيصال مرافق حديث للسكن الحالي. 5) قسيمة زواج رسمية موثقة لو متزوج. 6) استمارة الحجز والإقرار موقّعين بخط الإيد. وكله يترفع PDF واحد أقصى 2 ميجا.",
+  "cat": "المستندات",
+  "doc": "كراسة إعلان 9",
+  "page": "ص11",
+  "url": "https://drive.google.com/file/d/1S6OUUtG46ZKxxTMy0xqYLlQjk_ccXJ6U/view",
+  "note": "أي مستند غير مستوفى أو غير واضح أو متأخر عن موعد التقديم بيترفض الطلب بسببه. لازم كمان مدة خدمة لا تقل عن 6 شهور (أقل فترة تأمينية) للعاملين."
+ },
+ {
+  "q": "أنا محاسب حر / صاحب محل، أقدم إيه بدل شهادة الدخل؟",
+  "a": "لأصحاب المهن والأعمال الحرة والأنشطة التجارية والحرفية: مستند من مصلحة الضرائب يثبت إنك مسجل في النظام الضريبي للمهنة اللي بتزاولها، وشهادة من محاسب قانوني معتمد بصافي الدخل السنوي أو الشهري ومكتوب فيها المهنة، وصورة السجل التجاري أو البطاقة الضريبية، ومدة مزاولة العمل لا تقل عن 12 شهر.",
+  "cat": "المستندات",
+  "doc": "كراسة إعلان 9",
+  "page": "ص11",
+  "url": "https://drive.google.com/file/d/1S6OUUtG46ZKxxTMy0xqYLlQjk_ccXJ6U/view"
+ },
+ {
+  "q": "لازم مراتي تبقى على نفس عنوان أبويا؟",
+  "a": "الكراسة مش بتشترط عنوان واحد للزوجين. اللي بتشترطه إن بيانات الزوج أو الزوجة تكون مكتوبة صح في الطلب وبطاقتها سارية، وإن العنوان اللي في الرقم القومي يطابق شرط المحافظة أو المدينة اللي بتقدم عليها (الإقامة أو العمل). لو العنوان مختلف أو الحالة معقدة، اسأل الصندوق قبل ما تقدم.",
+  "cat": "المستندات",
+  "doc": "كراسة إعلان 9",
+  "page": "ص5، ص8",
+  "url": "https://drive.google.com/file/d/1S6OUUtG46ZKxxTMy0xqYLlQjk_ccXJ6U/view",
+  "note": "ده سؤال بيتكرر كتير في الجروب، والإجابة الرسمية محددة في شرط المحافظة مش في عنوان الزوجة. أي حالة خاصة (زواج حديث، عنوان في محافظة تانية) قرارها للصندوق."
+ },
+ {
+  "q": "المقدم والرسوم كام؟",
+  "a": "إعلان 9: مصاريف تسجيل 365 جنيه غير قابلة للرد، ومبلغ تأمين 10,000 جنيه (يعادل حوالي 3 شهور إيجار) يتسدد من مكتب بريد مميكن. الطرح التالت: مقدم جدية حجز 50,000 جنيه، ومصاريف إدارية 350 جنيه، ومصاريف تسجيل 550 جنيه، و5% من سعر البيع كمبلغ صيانة غير مردود (حوالي 41,250 جنيه على وحدة بـ825 ألف)، وبعد القبول بتكمل المقدم لحد 25% على الأقل من قيمة الوحدة.",
+  "cat": "الفلوس",
+  "doc": "كراسة إعلان 9 ص16 + كراسة الطرح الثالث ص11–13",
+  "page": "إعلان 9 ص16؛ الطرح الثالث ص11، ص13",
+  "url": "https://cservices.shmff.gov.eg/shmff-api/uploads/brochures/65882400114c4cfea15bb8a3c1b478e5.pdf"
+ },
+ {
+  "q": "الإيجار الشهري هيكون كام؟",
+  "a": "المستأجر بيدفع 25% من صافي دخله الشهري بس، وبيضاف عليهم 250 جنيه مصاريف صيانة وإدارة وتحصيل شهريًا، والصندوق بيدفع الباقي كدعم نقدي لحد 100 ألف جنيه على مدة الإيجار. القيمة الإيجارية الإجمالية للوحدة بتتحدد في جداول الكراسة حسب المدينة والمساحة، وهي في الإعلان ده من حوالي 1,500 جنيه لحوالي 5,250 جنيه في الشهر. والزيادة السنوية في الإيجار 7%.",
+  "cat": "الفلوس",
+  "doc": "كراسة إعلان 9",
+  "page": "ص16، ص23–36",
+  "url": "https://drive.google.com/file/d/1S6OUUtG46ZKxxTMy0xqYLlQjk_ccXJ6U/view",
+  "note": "مثال من جدول ص23: وحدة 90م² في مدينة جديدة 3,500 جنيه للأرضي والأخير و5,250 للدور المتكرر. ومن ص27: وحدات حياة كريمة 1,500–2,100 جنيه. يعني الرقم بيختلف من مدينة لمدينة ومن مساحة لمساحة، ومفيش رقم واحد لكل مصر."
+ },
+ {
+  "q": "القسط الشهري هيطلع كام في بورسعيد؟",
+  "a": "الكراسة فيها نماذج استرشادية لوحدة بـ825 ألف جنيه: دخل 7,000 جنيه → قسط 2,754 جنيه. دخل 8,000 → 2,928. دخل 9,000 → 3,102. دخل 10,000 → 3,276. ودي بفايدة 8% متناقصة ومدة 20 سنة وقسط متزايد 7% في السنة لمدة 7 سنين. الحد الأقصى إن القسط ومبلغ الصيانة ما يعديش 40% من صافي الدخل الشهري.",
+  "cat": "الفلوس",
+  "doc": "كراسة الطرح الثالث",
+  "page": "ص14، ص11",
+  "url": "https://cservices.shmff.gov.eg/shmff-api/uploads/brochures/65882400114c4cfea15bb8a3c1b478e5.pdf",
+  "note": "الأرقام دي استرشادية على سعر 825 ألف، والقسط الفعلي بيتحسب على سعر الوحدة اللي هتتخصص لك ودخلك وسنك. الجدول بيقول صريح إنه لا يمكن الاعتماد عليه في حساب القدرة المالية للعميل."
+ },
+ {
+  "q": "الفايدة كام؟ والزيادة السنوية؟",
+  "a": "الطرح التالت: فايدة 8% سنويًا متناقصة وثابتة طول فترة التمويل، ومدة تصل لـ20 سنة، ويجوز قسط متزايد بنسبة ما تزيدش عن 7% سنويًا. إعلان 9: الإيجار بيزيد 7% في السنة، ولو حوّلت لتمليك بيتضاف 5% سنويًا على سعر البيع.",
+  "cat": "الفلوس",
+  "doc": "كراسة الطرح الثالث ص11 + كراسة إعلان 9 ص7 وص16",
+  "page": "الطرح الثالث ص11؛ إعلان 9 ص7، ص16",
+  "url": "https://cservices.shmff.gov.eg/shmff-api/uploads/brochures/65882400114c4cfea15bb8a3c1b478e5.pdf"
+ },
+ {
+  "q": "الدعم بيوصل كام؟",
+  "a": "إعلان 9: دعم الإيجار لحد 100 ألف جنيه على إجمالي مدة الإيجار، وبيتحدد حسب مستوى الدخل ومساحة الوحدة، ولما رصيد الدعم يخلص بتدفع الإيجار كامل. الطرح التالت: دعم نقدي مباشر من 15 ألف لحد 160 ألف جنيه حسب مستوى الدخل وبيتخصم من سعر الوحدة، بالإضافة لدعم غير مباشر في حدود 1,086,000 لحد 1,146,000 جنيه.",
+  "cat": "الفلوس",
+  "doc": "كراسة إعلان 9 ص16 + كراسة الطرح الثالث ص13",
+  "page": "إعلان 9 ص16؛ الطرح الثالث ص13",
+  "url": "https://cservices.shmff.gov.eg/shmff-api/uploads/brochures/65882400114c4cfea15bb8a3c1b478e5.pdf"
+ },
+ {
+  "q": "التأمين أو جدية الحجز بترجع امتى؟",
+  "a": "بترجع في الحالات دي: لو عدلت عن الطلب قبل التعاقد، أو لو الطلب اترفض أو انت خارج أولوية الوحدات المتاحة، أو بعد انتهاء مدة الإيجار لو الوحدة رجعت بحالتها. وبتتخصم منها أي مستحقات عليك أو تلفيات أو فواتير مرافق مش مدفوعة. مش بترجع لو الوحدة اتسحبت منك لإخلالك بالشروط.",
+  "cat": "الفلوس",
+  "doc": "كراسة إعلان 9",
+  "page": "ص17، ص20، ص21",
+  "url": "https://drive.google.com/file/d/1S6OUUtG46ZKxxTMy0xqYLlQjk_ccXJ6U/view"
+ },
+ {
+  "q": "أعرف نتيجة طلبي أو نتيجة القرعة منين؟",
+  "a": "من بوابة الصندوق https://cservices.shmff.gov.eg/shmff-reg — بتعرض حالة التقديم والحجز وفترة الفرز وفترة التظلم لحظيًا، وكمان كل إعلان ومواعيده. وكل مرحلة بيجيلك عليها رسالة SMS على الرقم المسجل. وكمان من منصة مصر الرقمية من قسم طلباتي. المتابعة مسؤوليتك انت، والصندوق مش مسؤول عن أي تبعات من عدم المتابعة.",
+  "cat": "المتابعة والاستعلام",
+  "doc": "كراسة إعلان 9",
+  "page": "ص9، ص18",
+  "url": "https://cservices.shmff.gov.eg/shmff-reg",
+  "note": "بوابة الصندوق نفسها بتعرض خانة فترة التظلم، والنص الظاهر عليها دلوقتي فيه تواريخ متضاربة (27 ديسمبر — 13 ديسمبر). الأفضل تتأكد من الصفحة نفسها قبل ما تعتمد على التاريخ."
+ },
+ {
+  "q": "اترفض طلبي، أظلم إزاي؟",
+  "a": "بعد الفرز بيتفتح باب التظلم للعملاء غير المنطبق عليهم الشروط، خلال مدة شهر من تاريخ الرفض، وبشرط إن الملف ما يكونش اترفض نهائيًا. التظلم بيتقدم من بوابة الصندوق أو منصة مصر الرقمية في الفترة المعلنة. وخد بالك إن عدد مرات التظلم محدود: مرتين بحد أقصى، ولو زودت بيتوقف التعامل على الطلب.",
+  "cat": "المتابعة والاستعلام",
+  "doc": "كراسة إعلان 9 + كراسة الطرح الثالث",
+  "page": "إعلان 9 ص18، ص21؛ الطرح الثالث ص6–7",
+  "url": "https://drive.google.com/file/d/1S6OUUtG46ZKxxTMy0xqYLlQjk_ccXJ6U/view",
+  "note": "في حالة واحدة مفيش تظلم: لو الدخل اتجاوز الحد من منظومة الرواتب الحكومية أو ضرائب العاملين بالقطاع الخاص. ساعتها الرفض نهائي."
+ },
+ {
+  "q": "رقم الموبايل المسجل غلط، أعمل إيه؟",
+  "a": "لازم تدخل منصة مصر الرقمية أو بوابة الصندوق وتعدل الرقم على طلبك بنفسك. أي رسالة بتتبعت على الرقم القديم بتعتبر صحيحة ونافذة قانونًا، ومش هينفع تقول ماوصلتنيش.",
+  "cat": "المتابعة والاستعلام",
+  "doc": "كراسة إعلان 9",
+  "page": "ص9",
+  "url": "https://drive.google.com/file/d/1S6OUUtG46ZKxxTMy0xqYLlQjk_ccXJ6U/view"
+ },
+ {
+  "q": "ممكن أبيع الشقة بعد ما أستلمها؟",
+  "a": "ممنوع تبيع أو تتعامل على الوحدة قبل مرور المدة المقررة أو الحصول على موافقة مجلس إدارة الصندوق وسداد مقابل الخدمات. الكراسات بتقول 7 سنين من تاريخ التملك أو الاستلام، والعقوبة في القانون حبس لا يقل عن سنة وغرامة من 20 ألف لحد 100 ألف جنيه، أو إحدى العقوبتين، مع الحكم برد الوحدة وبرد الدعم اللي أخدته دفعة واحدة.",
+  "cat": "بعد الاستلام",
+  "doc": "كراسة إعلان 9 ص7 + كراسة الطرح الثالث ص4 + قانون 93 لسنة 2018 مادة 19",
+  "page": "إعلان 9 ص7؛ الطرح الثالث ص4؛ قانون م19",
+  "url": "https://alhasswalawfirm.com/law-library/law-93-2018",
+  "note": "المصادر مش متطابقة في المدة: نص القانون (مادة 4) بيقول 5 سنين من تاريخ الاستلام، والكراسات وبيانات الصندوق بتقول 7 سنين. اللي بيمشي في التعامل هو اللي بيطبقه الصندوق، وقبل أي تصرف اسأل الصندوق كتابيًا وخد الموافقة."
+ },
+ {
+  "q": "ممكن أأجرها أو أغير استخدامها لمحل؟",
+  "a": "لأ. القانون بيلزم المنتفع إنه يستعمل الوحدة لسكناه هو وأسرته على نحو منتظم ودائم، ويلتزم باستخدام المبنى لغرض السكنى. والكراسة بتمنع أي تعديات على الواجهات أو المنافع المشتركة أو أي عنصر إنشائي أو الحوائط الداخلية، والإخلال بأي شرط بيفسخ عقد الإيجار ويسحب الوحدة دون إنذار أو حكم قضائي.",
+  "cat": "بعد الاستلام",
+  "doc": "قانون 93 لسنة 2018 مادة 4 + كراسة إعلان 9 ص19، ص21",
+  "page": "قانون م4؛ إعلان 9 ص19، ص21",
+  "url": "https://alhasswalawfirm.com/law-library/law-93-2018",
+  "note": "التأجير من الباطن أو تحويل الوحدة لنشاط تجاري مش منصوص عليه بالتفصيل في الكراسة. لو حد عايز يعمل كده، القرار للصندوق ومش للجروب."
+ },
+ {
+  "q": "امتى الوحدة بتتسحب من المستأجر؟",
+  "a": "الحالات: عدم سداد القيمة الإيجارية في مواعيدها، عدم شغل الوحدة بعد شهر من الاستلام من غير سبب قهري، بيانات أو مستندات غير صحيحة، مخالفة أي شرط في الكراسة أو العقد، أو عدم تقديم تنازل الإيجار القديم. النتيجة: سحب الوحدة وإعادتها للصندوق، ومصادرة التأمين كله، وتعويض يعادل قيمة الدعم النقدي اللي استفدت منه مضافًا إليه تكلفته بسعر الائتمان والخصم المعلن من البنك المركزي، ومصاريف المطالبات وأتعاب المحاماة.",
+  "cat": "بعد الاستلام",
+  "doc": "كراسة إعلان 9",
+  "page": "ص21",
+  "url": "https://drive.google.com/file/d/1S6OUUtG46ZKxxTMy0xqYLlQjk_ccXJ6U/view",
+  "note": "التأخير في السداد عليه غرامة 2% شهريًا من قيمة الإيجار، والإجراءات القانونية بتبدأ بعد الشهر الأول والإخلاء في الشهر التالت."
+ },
+ {
+  "q": "استلمت الوحدة وفيها عيوب، أعمل إيه؟",
+  "a": "عندك 10 أيام عمل من إبلاغك ببيانات الوحدة إنك تعاينها وتتعاقد. ولو فيه حاجة تمنعك من السكن أو أي شكوى، لازم تخطر جهاز المدينة أو مديرية الإسكان خلال يومين كحد أقصى من تاريخ المعاينة. وبعد التعاقد بتاخد العقد وتروح لجهاز المدينة لاستلام الوحدة، والاستلام لازم يكون خلال شهر من التعاقد وإلا يعتبر عدول عن الطلب.",
+  "cat": "بعد الاستلام",
+  "doc": "كراسة إعلان 9",
+  "page": "ص10، ص21",
+  "url": "https://drive.google.com/file/d/1S6OUUtG46ZKxxTMy0xqYLlQjk_ccXJ6U/view"
+ },
+ {
+  "q": "أرقام الصندوق إيه؟ وفي منصة شكاوى؟",
+  "a": "مركز خدمة عملاء الصندوق: 5777 و5999 و1188 من أي موبايل، و090071117 من أي خط أرضي. ومنصات: بوابة الحجز cservices.shmff.gov.eg/shmff-reg، ومنصة الشكاوى والمقترحات cservices.shmff.gov.eg/SHAKWA، ومنصة مصر الرقمية digital.gov.eg. وكمان أي مركز خدمة عملاء في جهاز المدينة أو مديرية الإسكان.",
+  "cat": "أرقام ومنصات",
+  "doc": "كراسة إعلان 9 ص9 + كراسة الطرح الثالث ص7",
+  "page": "إعلان 9 ص9؛ الطرح الثالث ص7",
+  "url": "https://cservices.shmff.gov.eg/SHAKWA"
+ },
+ {
+  "q": "لو المتقدم اتوفى، الوحدة بتروح فين؟",
+  "a": "لو الوفاة قبل إتمام التعاقد: الزوج أو الزوجة والأولاد القصر يقدروا يكملوا إجراءات التقديم والتعاقد بشرط استيفاء المستندات. ولو بعد التعاقد: عقد الإيجار بيكمل بمدته وشروطه لحد 3 سنين، والزوج والأولاد القصر بيكملوا الانتفاع بعد إخطار الصندوق، ولو عايزين يكملوا بعد المدة الأولى بيقدموا طلب بمستندات الدخل وإعلام الوراثة.",
+  "cat": "حالات خاصة",
+  "doc": "كراسة إعلان 9",
+  "page": "ص6",
+  "url": "https://drive.google.com/file/d/1S6OUUtG46ZKxxTMy0xqYLlQjk_ccXJ6U/view"
+ },
+ {
+  "q": "أنا ساكن إيجار قديم، ينفع أقدم؟",
+  "a": "أيوه، لكن بشرط إنك تكون مسجل قبل كده على منصة مصر الرقمية للحصول على وحدة من وحدات السكن البديل، ولو طلبك اتقبل لازم تتنازل عن عقد الإيجار القديم لصالح مالك الوحدة قبل استلام الوحدة الجديدة، وإقرار التنازل يكون موثق من الشهر العقاري ومقدم لجهة التعاقد. ولو ما قدمتوش يعتبر عدول عن الطلب. وفيه أولوية أولى للفئة دي في التخصيص، ومش بيتقيدوا بحد السن الأقصى.",
+  "cat": "حالات خاصة",
+  "doc": "كراسة إعلان 9",
+  "page": "ص5، ص19، ص22",
+  "url": "https://drive.google.com/file/d/1S6OUUtG46ZKxxTMy0xqYLlQjk_ccXJ6U/view"
+ },
+ {
+  "q": "حالتي خاصة (تنازل، عداد باسم حد تاني، دخل مختلط، عنوان مختلف)، أعمل إيه؟",
+  "a": "دي حالات القرار فيها للصندوق مش للجروب. اتصل على 5777 أو 5999 أو 090071117، أو روح أقرب مركز خدمة عملاء في جهاز المدينة أو مديرية الإسكان ومعاك كل الأوراق. ولو محتاج رد مكتوب، ارفع شكوى على منصة الشكاوى cservices.shmff.gov.eg/SHAKWA. ومتدفعش فلوس لأي حد يقولك هخلصهالك.",
+  "cat": "حالات خاصة",
+  "doc": "كراسة إعلان 9 + كراسة الطرح الثالث",
+  "page": "إعلان 9 ص9 وص20؛ الطرح الثالث ص7",
+  "url": "https://cservices.shmff.gov.eg/SHAKWA",
+  "note": "أي إجابة في الجروب على سؤال شخصي زي ده تبقى اجتهاد شخصي ومش مصدر رسمي، حتى لو صاحبها بيقول إنه خلص لنفسه."
+ }
+]
+};
+/* ======================= نهاية الجزء اللي بيتعدل ======================= */
+
+var ENDPOINT = 'https://script.google.com/macros/s/AKfycbw9aOxxb11c0Hze_bVeW7QfTR80usEIboUPopAOJ36JHlQ0TcfP5oDhTuxN3_Btn1rv/exec';
+
+(function(){
+  var wa = 'https://wa.me/' + CONTENT.whatsapp;
+  var waMsg = wa + '?text=' + encodeURIComponent('السلام عليكم، عندي سؤال في طلبات الإسكان');
+  ['waTop','waHero','waFoot'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.href = (id === 'waFoot') ? wa : waMsg;
+  });
+  if (CONTENT.updated) document.getElementById('upd').textContent = ' — آخر تحديث للأسئلة: ' + CONTENT.updated;
+
+  // services
+  var svc = document.getElementById('svcList');
+  CONTENT.services.forEach(function(s){
+    var d = document.createElement('div');
+    d.className = 'item';
+    var h = document.createElement('h3'); h.textContent = s.title;
+    var p = document.createElement('p'); p.textContent = s.desc;
+    d.appendChild(h); d.appendChild(p);
+    if (s.docs && s.docs.length){
+      var dl = document.createElement('div'); dl.className = 'docsline';
+      dl.innerHTML = '<b>المستندات:</b> ';
+      dl.appendChild(document.createTextNode(s.docs.join(' · ')));
+      d.appendChild(dl);
+    }
+    if (s.price){
+      var pr = document.createElement('div'); pr.className = 'price'; pr.textContent = s.price;
+      d.appendChild(pr);
+    }
+    svc.appendChild(d);
+  });
+
+  // documents
+  var dl = document.getElementById('docsList');
+  CONTENT.documents.forEach(function(t){
+    var row = document.createElement('div');
+    var i = document.createElement('i'); i.textContent = '✓';
+    var sp = document.createElement('span'); sp.textContent = t;
+    row.appendChild(i); row.appendChild(sp);
+    dl.appendChild(row);
+  });
+
+  // service select + doc checkboxes
+  var sel = document.getElementById('service');
+  CONTENT.services.forEach(function(s){
+    var o = document.createElement('option'); o.textContent = s.title; sel.appendChild(o);
+  });
+  var dc = document.getElementById('docChecks');
+  CONTENT.documents.forEach(function(t){
+    var lab = document.createElement('label'); lab.className = 'chk';
+    var cb = document.createElement('input'); cb.type = 'checkbox'; cb.value = t; cb.className = 'doc';
+    var sp = document.createElement('span'); sp.textContent = t;
+    lab.appendChild(cb); lab.appendChild(sp); dc.appendChild(lab);
+  });
+
+  // governorates
+  var GOV = ['بورسعيد','القاهرة','الجيزة','الإسكندرية','الدقهلية','الشرقية','القليوبية','كفر الشيخ','الغربية','المنوفية','البحيرة','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','دمياط','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح'];
+  var gov = document.getElementById('gov');
+  GOV.forEach(function(g){ var o = document.createElement('option'); o.textContent = g; gov.appendChild(o); });
+  gov.value = 'بورسعيد';
+
+  // faq
+  var cats = [];
+  CONTENT.faq.forEach(function(e){ if (cats.indexOf(e.cat) < 0) cats.push(e.cat); });
+  var chips = document.getElementById('chips');
+  var activeCat = 'الكل';
+  ['الكل'].concat(cats).forEach(function(c){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip' + (c === 'الكل' ? ' on' : ''); b.textContent = c;
+    b.onclick = function(){
+      activeCat = c;
+      Array.prototype.forEach.call(chips.children, function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      render();
+    };
+    chips.appendChild(b);
+  });
+
+  var list = document.getElementById('faqList');
+  function norm(s){
+    return (s || '').toString()
+      .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+      .replace(/[\u064B-\u0652\u0640]/g,'').replace(/[٠-٩]/g, function(d){
+        return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+      }).toLowerCase();
+  }
+  function render(){
+    var q = norm(document.getElementById('q').value.trim());
+    list.innerHTML = '';
+    var n = 0;
+    CONTENT.faq.forEach(function(e){
+      if (activeCat !== 'الكل' && e.cat !== activeCat) return;
+      var hay = norm(e.q + ' ' + e.a + ' ' + (e.cat || ''));
+      if (q && hay.indexOf(q) < 0) return;
+      n++;
+      var d = document.createElement('details');
+      var s = document.createElement('summary'); s.textContent = e.q;
+      var b = document.createElement('div'); b.className = 'body';
+      var p = document.createElement('div'); p.textContent = e.a; b.appendChild(p);
+      if (e.note){
+        var nt = document.createElement('div'); nt.className = 'note';
+        nt.textContent = 'خد بالك: ' + e.note; b.appendChild(nt);
+      }
+      if (e.doc){
+        var sr = document.createElement('div'); sr.className = 'src';
+        sr.appendChild(document.createTextNode('المصدر: ' + e.doc + (e.page ? ' — ' + e.page : '') + ' '));
+        if (e.url){
+          var a = document.createElement('a');
+          a.href = e.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'الكراسة';
+          sr.appendChild(a);
+        }
+        b.appendChild(sr);
+      }
+      d.appendChild(s); d.appendChild(b);
+      list.appendChild(d);
+    });
+    if (!n){
+      var em = document.createElement('div'); em.className = 'empty';
+      em.textContent = 'مفيش سؤال مطابق. جرّب كلمة تانية، أو ابعتلنا على واتساب.';
+      list.appendChild(em);
+    }
+  }
+  document.getElementById('q').addEventListener('input', render);
+  render();
+
+  // form
+  var form = document.getElementById('f');
+  var goBtn = document.getElementById('go');
+  var spin = document.getElementById('spin');
+  var done = document.getElementById('done');
+  var fatal = document.getElementById('fatal');
+  var hp = document.createElement('input');
+  hp.type = 'text'; hp.name = 'hp'; hp.tabIndex = -1; hp.autocomplete = 'off';
+  hp.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;opacity:0';
+  form.appendChild(hp);
+
+  function el(id){ return document.getElementById(id); }
+  function digits(s){ return (s || '').replace(/[^0-9]/g, ''); }
+  function mark(id, bad){
+    var f = el(id); if (f) f.classList.toggle('err', !!bad);
+    var m = el('e_' + id); if (m) m.classList.toggle('show', !!bad);
+    return !bad;
+  }
+  function validate(){
+    var ok = true;
+    ok = mark('name', el('name').value.trim().length < 3) && ok;
+    ok = mark('phone', !/^01[0125][0-9]{8}$/.test(digits(el('phone').value))) && ok;
+    ok = mark('gov', !el('gov').value) && ok;
+    ok = mark('service', !el('service').value) && ok;
+    ok = mark('ad', !el('ad').value) && ok;
+    ok = mark('details', el('details').value.trim().length < 10) && ok;
+    var ag = el('agree').checked;
+    el('e_agree').classList.toggle('show', !ag);
+    if (!ag) ok = false;
+    if (!ok){
+      var first = form.querySelector('.err') || el('agree');
+      if (first && first.scrollIntoView) first.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+    return ok;
+  }
+  function payload(){
+    var docs = [];
+    Array.prototype.forEach.call(document.querySelectorAll('.doc'), function(b){ if (b.checked) docs.push(b.value); });
+    var body = new URLSearchParams();
+    body.set('name', el('name').value.trim());
+    body.set('phone', digits(el('phone').value));
+    body.set('gov', el('gov').value);
+    body.set('service', el('service').value);
+    body.set('ad', el('ad').value);
+    body.set('nid', digits(el('nid').value));
+    body.set('details', el('details').value.trim());
+    body.set('docs', docs.join(' | '));
+    body.set('notes', el('notes').value.trim());
+    body.set('hp', hp.value);
+    body.set('source', 'site');
+    return body;
+  }
+  function waLink(ref){
+    var t = 'طلب خدمة إسكان';
+    if (ref) t += ' — رقم الطلب ' + ref;
+    t += '\nالاسم: ' + el('name').value.trim();
+    t += '\nالخدمة: ' + el('service').value;
+    return 'https://wa.me/' + CONTENT.whatsapp + '?text=' + encodeURIComponent(t);
+  }
+  function showDone(ref){
+    spin.classList.remove('on');
+    goBtn.style.display = 'none';
+    el('ref').textContent = ref || 'تم';
+    el('wa3').href = waLink(ref);
+    done.style.display = 'block';
+    done.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    fatal.style.display = 'none';
+    if (hp.value) return;
+    if (!validate()) return;
+    var body = payload();
+    goBtn.disabled = true;
+    spin.classList.add('on');
+    fetch(ENDPOINT, {
+      method: 'POST',
+      mode: 'cors',
+      headers: {'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
+      body: body.toString()
+    }).then(function(r){ return r.text(); }).then(function(t){
+      var res = {};
+      try { res = JSON.parse(t); } catch (e) { res = {ok:false, error:'bad_response'}; }
+      if (res.ok || res.duplicate) { showDone(res.id); return; }
+      throw new Error(res.error || 'failed');
+    }).catch(function(){
+      goBtn.disabled = false;
+      spin.classList.remove('on');
+      el('wa2').href = waLink('');
+      fatal.style.display = 'block';
+      fatal.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+  });
+
+  el('name').addEventListener('input', function(){ mark('name', this.value.trim().length < 3); });
+  el('phone').addEventListener('input', function(){
+    this.value = digits(this.value).slice(0, 11);
+    mark('phone', !/^01[0125][0-9]{8}$/.test(this.value));
+  });
+  el('details').addEventListener('input', function(){ mark('details', this.value.trim().length < 10); });
+  el('agree').addEventListener('change', function(){ el('e_agree').classList.toggle('show', !this.checked); });
+})();
+</script>
+</body>
+</html>
